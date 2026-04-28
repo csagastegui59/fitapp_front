@@ -2,27 +2,6 @@
 
 Aplicación Next.js que se integra con la API de FatSecret para buscar alimentos y calcular la ingesta calórica.
 
-## ✨ Características Completas
-
-La app cumple con **TODOS** los requisitos:
-
-- ✅ **Backend Integration**: Conectado con API REST en NestJS
-- ✅ **Autenticación JWT**: Login y Signup con tokens seguros
-- ✅ **Registro completo**: Email, nombre y contraseña
-- ✅ **Protección de rutas**: Solo usuarios autenticados pueden usar la app
-- ✅ **Guardar meals**: POST /meals con fecha del día actual
-- ✅ **Dashboard**: Vista completa de meals registrados
-- ✅ **Paginación**: 15 registros por página
-- ✅ **Editar meals**: Modal para cambiar cantidad consumida
-- ✅ **Eliminar meals**: Confirmación y eliminación permanente
-- ✅ **Navbar**: Navegación fácil entre vistas
-- ✅ Carga automática con búsqueda por defecto "a"
-- ✅ Búsqueda con debounce de 3 segundos
-- ✅ Solo muestra alimentos Generic
-- ✅ Infinite scroll con acumulación inteligente
-- ✅ Input de gramos consumidos
-- ✅ Cálculo dinámico de calorías en tiempo real
-
 ## Configuración
 
 ### 1. Backend
