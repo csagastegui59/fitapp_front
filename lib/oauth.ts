@@ -39,7 +39,7 @@ export function getOAuthHeader(
   requestData: RequestData
 ): string {
   const authHeader = oauth.toHeader(
-    oauth.authorize(requestData, {})
+    oauth.authorize(requestData, undefined)
   );
   return authHeader.Authorization;
 }
@@ -58,16 +58,13 @@ export function buildSignedUrl(
     data: params,
   };
 
-  // Get OAuth parameters
-  const oauthData = oauth.authorize(requestData, {});
+  const oauthData = oauth.authorize(requestData, undefined);
   
-  // Combine all parameters
   const allParams = { ...params, ...oauthData };
   
-  // Build query string
   const queryString = Object.keys(allParams)
     .sort()
-    .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(allParams[key])}`)
+    .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(String(allParams[key as keyof typeof allParams]))}`)
     .join('&');
 
   return `${baseUrl}?${queryString}`;

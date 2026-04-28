@@ -20,7 +20,6 @@ interface EditMealModalProps {
 }
 
 export function EditMealModal({ meal, onClose, onUpdate }: EditMealModalProps) {
-  // Parse numbers from backend (PostgreSQL Decimals come as strings)
   const caloriesPer100g = typeof meal.calories_per_100g === 'string' 
     ? parseFloat(meal.calories_per_100g) 
     : meal.calories_per_100g;
@@ -32,6 +31,12 @@ export function EditMealModal({ meal, onClose, onUpdate }: EditMealModalProps) {
   const [quantity, setQuantity] = useState<string>(meal.quantity.toString());
   const [calculatedCalories, setCalculatedCalories] = useState<number>(initialCalories);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+
+  const formatMealDate = (dateString: string): string => {
+    const [year, month, day] = dateString.split('T')[0].split('-');
+    const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    return date.toLocaleDateString('es-PE', { month: 'short', day: 'numeric' });
+  };
 
   // Calculate calories when quantity changes
   useEffect(() => {
@@ -122,11 +127,7 @@ export function EditMealModal({ meal, onClose, onUpdate }: EditMealModalProps) {
             <div className="bg-gray-50 rounded-lg p-2 sm:p-3">
               <p className="text-xs text-gray-600 mb-1">Fecha</p>
               <p className="text-base sm:text-lg font-bold text-gray-900">
-                {(() => {
-                  const [year, month, day] = meal.meal_date.split('T')[0].split('-');
-                  const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-                  return date.toLocaleDateString('es-PE', { month: 'short', day: 'numeric' });
-                })()}
+                {formatMealDate(meal.meal_date)}
               </p>
             </div>
           </div>
